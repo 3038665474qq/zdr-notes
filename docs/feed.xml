@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>ZDR 的笔记</title>
+  <subtitle>AI 工具、Unity、以及那些「以为换个节点就能解决」的问题。</subtitle>
+  <link href="https://3038665474qq.github.io/zdr-notes/feed.xml" rel="self"/>
+  <link href="https://3038665474qq.github.io/zdr-notes/"/>
+  <id>https://3038665474qq.github.io/zdr-notes/</id>
+  <updated>2026-12-07T00:00:00Z</updated>
+  <author><name>ZDR</name></author>
+  <entry>
+    <title>海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路</title>
+    <link href="https://3038665474qq.github.io/zdr-notes/notes/ai-subscription-setup.html"/>
+    <id>https://3038665474qq.github.io/zdr-notes/notes/ai-subscription-setup.html</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>对应《三层对齐》的图文实操版：从 ROLA-IP 买动态住宅代理、在 AdsPower 配 HTTPS 代理环境，到 Roogoo U 卡开卡与 OKX 买币提币的完整操作步骤。</summary>
+  </entry>
+  <entry>
+    <title>付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐</title>
+    <link href="https://3038665474qq.github.io/zdr-notes/notes/gpt-purchase.html"/>
+    <id>https://3038665474qq.github.io/zdr-notes/notes/gpt-purchase.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>订阅页弹出 decline，多数人第一反应是换卡。真正被核对的是三样东西有没有指向同一个国家——出口 IP、浏览器指纹、卡的 BIN 与账单地址。</summary>
+  </entry>
+  <entry>
+    <title>Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍”</title>
+    <link href="https://3038665474qq.github.io/zdr-notes/notes/antigravity-eligibility.html"/>
+    <id>https://3038665474qq.github.io/zdr-notes/notes/antigravity-eligibility.html</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>报错说「不符合资格」，第一反应都是换节点。其实它看的是你 Google 账号在服务条款页上挂的那个国家——三道门，各修各的。</summary>
+  </entry>
+</feed>

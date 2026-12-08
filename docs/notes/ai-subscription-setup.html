@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路 · ZDR 的笔记</title>
+<meta name="description" content="对应《三层对齐》的图文实操版：从 ROLA-IP 买动态住宅代理、在 AdsPower 配 HTTPS 代理环境，到 Roogoo U 卡开卡与 OKX 买币提币的完整操作步骤。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路">
+<meta property="og:description" content="对应《三层对齐》的图文实操版：从 ROLA-IP 买动态住宅代理、在 AdsPower 配 HTTPS 代理环境，到 Roogoo U 卡开卡与 OKX 买币提币的完整操作步骤。">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>📝</text></svg>">
+<link rel="alternate" type="application/atom+xml" title="ZDR 的笔记" href="../feed.xml">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('zdr_theme');
+    if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root=".." data-page="note" data-slug="ai-subscription-setup" data-title="海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路">
+<div id="ink-progress" class="ink-progress"></div>
+<div class="ink-backdrop" aria-hidden="true">
+  <svg class="ink-mountains" viewBox="0 0 1440 340" preserveAspectRatio="none">
+    <path fill="var(--mountain-0)" d="M0,198L120,174C240,150,480,108,720,118C960,128,1200,186,1320,202L1440,218L1440,340L0,340Z"></path>
+    <path fill="var(--mountain-1)" d="M0,242L80,226C160,210,320,178,480,183.3C640,189,800,231,960,226C1120,221,1280,167,1360,140.7L1440,114L1440,340L0,340Z"></path>
+    <g class="ink-boat" opacity="0.46">
+      <path fill="var(--ink)" d="M238,255 Q262,265 288,254 L281,260 Q262,266 244,260 Z"></path>
+      <path fill="var(--ink)" d="M261,256 L263,245 L268,250 L265,256 Z"></path>
+      <path stroke="var(--ink)" stroke-width="1.1" fill="none" d="M256,247 Q263,242 271,247"></path>
+    </g>
+    <path fill="var(--mountain-2)" d="M0,274L96,263.3C192,253,384,231,576,236.7C768,242,960,274,1152,268.7C1344,263,1392,231,1440,215.3L1440,340L0,340Z"></path>
+  </svg>
+</div>
+<canvas id="ink-canvas" aria-hidden="true"></canvas>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html"><span class="seal-mini">归卷</span><span>ZDR 的笔记</span></a>
+    <div class="top-actions">
+      <button type="button" id="btn-new-note" class="btn btn-primary owner-only">＋ 传入笔记</button>
+      <button type="button" id="btn-git-push" class="btn owner-only" hidden title="使用本地令牌将当前改动提交并推送到 GitHub">☁️ 同步到 GitHub</button>
+      <button type="button" id="btn-edit-note" class="btn owner-only">✏️ 编辑</button><button type="button" id="btn-delete-note-page" class="btn btn-danger owner-only">🗑 删除笔记</button>
+      <span id="owner-badge" class="owner-pill" hidden>🔓 <span id="owner-name">站长</span>
+        <button type="button" id="btn-owner-logout" class="link-btn" style="margin-left:4px">退出</button>
+      </span>
+      <button type="button" id="btn-owner-login" class="btn" hidden>🔒 站长管理</button>
+      <button type="button" id="btn-ink-fx" class="btn btn-icon" title="切换水墨动态背景">🖌️ 墨韵</button>
+      <button type="button" id="btn-theme" class="btn btn-icon" aria-label="切换夜墨深色模式">🌙 夜墨</button>
+    </div>
+  </div>
+</nav>
+<div id="sync-banner" class="sync-banner" hidden></div>
+<main>
+  <aside class="toc-rail" aria-label="章回卷目"><div class="toc-rail-title"><span>📜 本篇章回</span></div><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="工具清单与分工">工具清单与分工</a></li><li><a class="toc-h2" href="#sec-2" title="一、购买动态住宅 IP（ROLA-IP）">一、购买动态住宅 IP（ROLA-IP）</a></li><li><a class="toc-h2" href="#sec-3" title="二、在 AdsPower 中绑定 HTTPS 代理">二、在 AdsPower 中绑定 HTTPS 代理</a></li><li><a class="toc-h2" href="#sec-4" title="三、开卡与礼品卡 / 虚拟卡处理（Roogoo）">三、开卡与礼品卡 / 虚拟卡处理（Roogoo）</a></li><li><a class="toc-h2" href="#sec-5" title="四、通过 OKX 买 USDT 并提币到 U 卡">四、通过 OKX 买 USDT 并提币到 U 卡</a></li><li><a class="toc-h3" href="#sec-6" title="1. 买币：进入 C2C 买币">1. 买币：进入 C2C 买币</a></li><li><a class="toc-h3" href="#sec-7" title="2. 提币：从资产管理转入 U 卡">2. 提币：从资产管理转入 U 卡</a></li><li><a class="toc-h2" href="#sec-8" title="五、上机前检查清单与风险提醒">五、上机前检查清单与风险提醒</a></li></ul></aside>
+  <article class="sheet">
+    <img class="hero" src="../assets/ai-subscription-setup/cover.png" alt="封面">
+    <div class="note">
+      <h1>海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路</h1>
+      <div class="meta"><span>2026-12-07</span><a class="tag tag-col" href="../index.html#col=%E6%B5%B7%E5%A4%96%E8%AE%A2%E9%98%85%E9%80%9A%E5%85%B3%E5%BD%95" title="查看《海外订阅通关录》专栏全部手札">📜 专栏 · 海外订阅通关录</a><span class="tag">支付</span><span class="tag">代理</span><span class="tag">实操</span><span class="tag">AI 工具</span></div>
+      <details class="toc-inline"><summary>📜 展开本篇章回目录（共 8 节）</summary><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="工具清单与分工">工具清单与分工</a></li><li><a class="toc-h2" href="#sec-2" title="一、购买动态住宅 IP（ROLA-IP）">一、购买动态住宅 IP（ROLA-IP）</a></li><li><a class="toc-h2" href="#sec-3" title="二、在 AdsPower 中绑定 HTTPS 代理">二、在 AdsPower 中绑定 HTTPS 代理</a></li><li><a class="toc-h2" href="#sec-4" title="三、开卡与礼品卡 / 虚拟卡处理（Roogoo）">三、开卡与礼品卡 / 虚拟卡处理（Roogoo）</a></li><li><a class="toc-h2" href="#sec-5" title="四、通过 OKX 买 USDT 并提币到 U 卡">四、通过 OKX 买 USDT 并提币到 U 卡</a></li><li><a class="toc-h3" href="#sec-6" title="1. 买币：进入 C2C 买币">1. 买币：进入 C2C 买币</a></li><li><a class="toc-h3" href="#sec-7" title="2. 提币：从资产管理转入 U 卡">2. 提币：从资产管理转入 U 卡</a></li><li><a class="toc-h2" href="#sec-8" title="五、上机前检查清单与风险提醒">五、上机前检查清单与风险提醒</a></li></ul></details>
+      
+      <p>上一篇 <a href="gpt-purchase.html">《付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐》</a> 讲的是原理：出口 IP、浏览器指纹、卡的 BIN 与账单地址为什么必须指向同一个国家。</p><p>这篇是对应的<strong>图文实操记录</strong>（原笔记归档为「菲律宾的 AI」），把实际用到的四个工具、关键配置界面和资金流转顺序按步骤摊开，方便下次配新环境或复查时直接对照。</p><blockquote><p>文中截图涉及的代理账号、密码、浏览器标签页与个人账单记录均已做脱敏处理；实际操作时请使用你自己的凭据，且不要把真实卡号或账号信息直接公开。</p></blockquote><h2 id="sec-1">工具清单与分工</h2><p>整条链路一共四个环节，前两步解决「干净且固定的访问环境」，后两步解决「海外平台可用的美元卡与入金」：</p><div class="tablewrap"><table><thead><tr><th>#</th><th>工具</th><th>负责什么</th><th>关键动作</th></tr></thead><tbody><tr><td>①</td><td><a href="https://console.rola-ip.co/zh/dynamic/residential/setting" target="_blank" rel="noopener">ROLA-IP 动态住宅代理</a></td><td>出口 IP</td><td>选目标国家与粘性会话，拿到 HTTPS 代理主机、端口、账号密码</td></tr><tr><td>②</td><td><a href="https://www.adspower.net/" target="_blank" rel="noopener">AdsPower 指纹浏览器</a></td><td>独立浏览器环境</td><td>新建环境并绑定上面的 HTTPS 代理，打开隔离的 Chrome 登录与充值</td></tr><tr><td>③</td><td><a href="https://wap.roogoo.shop/register?inviteCode=a595uq" target="_blank" rel="noopener">Roogoo U 卡</a></td><td>虚拟卡 / 礼品卡处理</td><td>注册开卡、查看卡号与账单地址、获取 USDT 充值收款地址</td></tr><tr><td>④</td><td><a href="https://www.okx.com/zh-hans/balance/funding" target="_blank" rel="noopener">OKX 资金账户</a></td><td>美元资金来源</td><td>通过 C2C 购买 USDT，再通过提币转入 U 卡地址</td></tr></tbody></table></div><h2 id="sec-2">一、购买动态住宅 IP（ROLA-IP）</h2><p>先打开 <a href="https://console.rola-ip.co/zh/dynamic/residential/setting" target="_blank" rel="noopener">ROLA-IP 动态住宅 IP 控制台</a>，按需购买动态住宅流量，并在配置页生成代理凭据。</p><p>生成凭据时盯住三件事：</p><ul><li><strong>地区与套餐</strong>：选择目标国家（例如美区或其他服务支持的地区）的动态住宅池，避免用机房 IP。</li><li><strong>粘性会话（Sticky Session）</strong>：注意用户名里的会话参数（例如 <code>-sesstime-120</code> 表示 120 分钟内尽量保持同一个出口 IP），保证注册、登录和付款这几分钟内出口不漂移。</li><li><strong>记录四项信息</strong>：代理协议（<code>HTTPS</code>）、主机与端口（例如 <code>proxyus.rola.vip:2500</code>）、代理账号、代理密码。</li></ul><h2 id="sec-3">二、在 AdsPower 中绑定 HTTPS 代理</h2><p>安装并打开 <a href="https://www.adspower.net/" target="_blank" rel="noopener">AdsPower 指纹浏览器</a>，新建一个独立浏览器环境。这一步的目的是让对应的 Chrome 窗口天然跑在上面买的住宅 IP 上，同时与日常浏览器的 Cookie、时区和登录态彻底隔离。</p><p>在新建环境的「代理信息」标签页里按下面这样填：</p><ul><li><strong>代理方式</strong>：选择「自定义」</li><li><strong>代理类型</strong>：选择 <code>HTTPS</code></li><li><strong>IP 查询渠道</strong>：选择 <code>IP2Location</code></li><li><strong>代理主机 : 代理端口</strong>：填入 ROLA-IP 给出的地址与端口（示例为 <code>proxyus.rola.vip</code> 和 <code>2500</code>）</li><li><strong>代理账号 / 代理密码</strong>：填入刚生成的带粘性会话的账号和密码</li></ul><figure><img src="../assets/ai-subscription-setup/adspower-proxy.png" alt="AdsPower 代理信息配置：自定义 HTTPS 代理与 IP2Location 查询（账号密码已脱敏）" loading="lazy"><figcaption>AdsPower 代理信息配置：自定义 HTTPS 代理与 IP2Location 查询（账号密码已脱敏）</figcaption></figure><p>填完之后<strong>先点「检查代理」</strong>，确认返回绿色的目标国家 IP 再保存。之后打开这个浏览器环境，用它去访问目标 AI 平台，环境这一侧就算通了。</p><h2 id="sec-4">三、开卡与礼品卡 / 虚拟卡处理（Roogoo）</h2><p>环境打通后，需要一张能过海外订阅或礼品卡支付的 U 卡。这里用的是 Roogoo（<a href="https://wap.roogoo.shop/register?inviteCode=a595uq" target="_blank" rel="noopener">邀请注册链接</a>：通过该链接注册可享免费开卡与 7 天 0 费率试用，含个人邀请码，介意的话去掉 <code>inviteCode</code> 参数直接访问即可）。</p><p>开卡完成后，在卡片详情页记下三类信息备用：</p><ul><li><strong>支付信息</strong>：卡号、有效期、CVV，以及卡商提供的对应国家账单地址（付款时按卡商地址填，不要填本地真实住址）。</li><li><strong>充值信息</strong>：U 卡账户里的 USDT 充值地址与所选链网络（例如 TRC20 / Arbitrum / Optimism 等，务必逐字核对）。</li><li><strong>卡号管理</strong>：如果同时维护多张卡，单独记录每张卡对应的用途和所属环境，坚持「一个环境配一张卡」，避免混用触发风控，也不要把卡号明文存放在公开同步文档里。</li></ul><h2 id="sec-5">四、通过 OKX 买 USDT 并提币到 U 卡</h2><p>U 卡本身需要美元余额，实际操作里是通过 <a href="https://www.okx.com/zh-hans/balance/funding" target="_blank" rel="noopener">OKX 资金账户</a> 买入 USDT，再链上提币充进 U 卡。</p><h3 id="sec-6">1. 买币：进入 C2C 买币</h3><p>登录 OKX 后，把鼠标移到顶部导航栏的「买币」，点击下拉菜单里的「C2C 买币」，按页面提示买入所需数量的 USDT。</p><figure><img src="../assets/ai-subscription-setup/okx-buy-c2c.png" alt="OKX 顶部导航：买币 → C2C 买币入口" loading="lazy"><figcaption>OKX 顶部导航：买币 → C2C 买币入口</figcaption></figure><p>金额上建议比目标订阅价稍微多买一点（例如 20 美元的月订阅多预留几美元），覆盖链上提币手续费、入账费率和货币转换点差。</p><h3 id="sec-7">2. 提币：从资产管理转入 U 卡</h3><p>买完币并确认到账后，点击右上角的「资产管理」进入「资产总览」（或资金账户），点击「提币」按钮。</p><figure><img src="../assets/ai-subscription-setup/okx-withdraw.png" alt="OKX 资产总览：右上角资产管理与提币入口（个人账单记录已脱敏）" loading="lazy"><figcaption>OKX 资产总览：右上角资产管理与提币入口（个人账单记录已脱敏）</figcaption></figure><p>在提币页选择币种 <code>USDT</code> 与「链上提币」，把 Roogoo 里复制的充值地址粘贴进去，并<strong>二次确认提币网络与收款网络完全一致</strong>。小额首笔建议先试一笔确认到账，再转剩余金额。</p><p>到账后回到 U 卡，确认美元余额可用，再回到前面配好的 AdsPower 浏览器环境里完成平台充值或订阅付款即可。</p><h2 id="sec-8">五、上机前检查清单与风险提醒</h2><p>每次开新环境付款前，按这五条过一遍，能省掉大部分返工：</p><ul><li><strong>代理联通自检</strong>：AdsPower 里「检查代理」通过后，在浏览器里再查一次当前 IP 归属地、时区与 WebRTC，确认没有泄露本地地址。</li><li><strong>全程不换环境</strong>：同一个平台账号的登录、绑卡、续费都留在同一个 AdsPower 环境和同一地区住宅 IP 下，不切回日常浏览器。</li><li><strong>网络与地址核对</strong>：OKX 提币到 U 卡前核对链名和地址首尾字符，选错链可能导致资产无法找回。</li><li><strong>余额随用随充</strong>：虚拟卡服务商存在对手方与政策风险，卡内只留当次订阅所需余额，不要长期沉淀大额资金。</li><li><strong>合规与条款意识</strong>：跨区代理订阅与加密资产出入金涉及平台服务条款及当地法规要求，具体风险判断详见 <a href="gpt-purchase.html">《订阅 ChatGPT 的三层对齐》第六节「代价」</a>。</li></ul>
+      <aside class="series-box" aria-label="同卷专栏目录">
+        <div class="series-head">
+          <span>📜 同卷连载 · 《海外订阅通关录》</span>
+          <a href="../index.html#col=%E6%B5%B7%E5%A4%96%E8%AE%A2%E9%98%85%E9%80%9A%E5%85%B3%E5%BD%95" style="font-size:13px">查看全卷 (2 篇) →</a>
+        </div>
+        <ol class="series-list"><li><span class="series-idx">第壹篇</span><a href="gpt-purchase.html">付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐</a></li><li><span class="series-idx">第贰篇</span><span class="series-cur">海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路<span class="series-cur-pill">当前阅读</span></span></li></ol>
+      </aside>
+      <div class="attach">
+        <span>📜 收录于《海外订阅通关录》卷宗 · 江湖手札</span>
+        <a href="../index.html">← 归还藏经阁首页</a>
+      </div>
+    </div>
+  </article>
+
+  <nav class="post-nav" aria-label="上下篇翻页"><div class="post-nav-empty"></div><a class="post-nav-card next" href="gpt-purchase.html"><span class="post-nav-kicker">海外订阅通关录 · 下一篇手札 →</span><span class="post-nav-title">付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐</span></a></nav>
+</main>
+<footer class="site"><div class="wrap">© 2026 ZDR 的笔记 · 水墨江湖藏经阁</div></footer>
+
+<!-- 站长权限验证弹窗 -->
+<div id="modal-auth" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-head">
+      <h3 id="auth-title">🔒 站长个人权限验证</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-auth" aria-label="关闭">×</button>
+    </div>
+    <form id="form-auth">
+      <div class="field">
+        <p id="auth-mode-desc" class="field-help" style="margin:0 0 12px;font-size:13.5px"></p>
+        <label for="auth-token-input">管理凭证</label>
+        <input id="auth-token-input" type="password" class="input" autocomplete="off" placeholder="输入管理口令或 GitHub Token">
+      </div>
+      <div class="modal-foot">
+        <span id="auth-status" class="status-msg"></span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" data-close-modal="modal-auth">取消</button>
+          <button type="submit" id="btn-auth-submit" class="btn btn-primary">验证并登录</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 传入 / 编辑笔记弹窗 -->
+<div id="modal-editor" class="modal-backdrop" hidden>
+  <div class="modal-panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal-head">
+      <h3 id="editor-modal-title">传入笔记（支持 Markdown / 图片 / 视频）</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-editor" aria-label="关闭">×</button>
+    </div>
+
+    <div class="dropzone" id="media-dropzone">
+      <div class="dropzone-actions">
+        <button type="button" id="btn-import-md" class="btn">📄 导入 .md 笔记文件</button>
+        <button type="button" id="btn-pick-media" class="btn btn-primary">🎬 上传视频 / 图片</button>
+        <input id="input-import-md" type="file" accept=".md,text/markdown,text/plain" hidden>
+        <input id="input-upload-media" type="file" multiple accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.mov,.m4v,.ogg" hidden>
+      </div>
+      <div class="field-help">支持直接把 <code>.md</code> 笔记、<code>.mp4 / .webm / .mov</code> 视频或图片拖入此处；也可在正文框内 <code>Ctrl+V</code> 粘贴截图</div>
+    </div>
+
+    <div id="staged-list" class="staged-list"></div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-title">标题 *</label>
+        <input id="note-title" type="text" class="input" placeholder="例如：Unity 渲染管线实测与视频演示">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-slug">URL 标识 (slug) *</label>
+        <input id="note-slug" type="text" class="input" placeholder="例如：unity-urp-demo">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-column">所属专栏（可点选现有卷宗或直接输入新专栏名）</label>
+        <input id="note-column" type="text" list="column-datalist" class="input" placeholder="例如：海外订阅通关录 / AI 兵器谱 / Unity 机关术">
+        <datalist id="column-datalist">
+          <option value="海外订阅通关录"></option>
+          <option value="AI 兵器谱"></option>
+          <option value="Unity 机关术"></option>
+          <option value="江湖杂谈"></option>
+        </datalist>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-tags">标签（英文或中文逗号分隔）</label>
+        <input id="note-tags" type="text" class="input" placeholder="例如：Unity, 视频演示, 实测">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-summary">一句话摘要（显示在首页卡片）</label>
+        <input id="note-summary" type="text" class="input" placeholder="简短描述这篇笔记解决的核心问题…">
+      </div>
+      <div class="field" style="margin:0;display:grid;grid-template-columns:1fr 90px 1fr;gap:10px">
+        <div>
+          <label for="note-date">日期</label>
+          <input id="note-date" type="date" class="input">
+        </div>
+        <div>
+          <label for="note-order">权重</label>
+          <input id="note-order" type="number" class="input" value="0" title="越大越靠前，负数沉底">
+        </div>
+        <div>
+          <label for="note-cover">封面路径</label>
+          <input id="note-cover" type="text" class="input" placeholder="images/cover.png">
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <div class="editor-tabs">
+        <div class="tab-group">
+          <button type="button" id="tab-write" class="tab-btn active">Markdown 正文</button>
+          <button type="button" id="tab-preview" class="tab-btn">实时预览（含视频播放）</button>
+        </div>
+        <span class="field-help" style="margin:0">视频语法：<code>![说明](videos/xxx.mp4)</code> 或 B 站 / YouTube 链接</span>
+      </div>
+      <textarea id="note-body" class="textarea editor-textarea" placeholder="在这里输入 Markdown 正文…&#10;&#10;插入视频示例：&#10;![演示说明](videos/demo.mp4)"></textarea>
+      <div id="note-preview" class="preview-box note" hidden></div>
+    </div>
+
+    <div class="modal-foot">
+      <span id="editor-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-editor">取消</button>
+        <button type="button" id="btn-save-note" class="btn btn-primary">🚀 保存并发布</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div id="modal-delete" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+    <div class="modal-head">
+      <h3 id="del-modal-title">🗑 确认删除笔记</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-delete" aria-label="关闭">×</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:15px">确定要永久删除以下笔记及其附属图片/视频目录吗？</p>
+    <p style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:14.5px" id="del-note-title"></p>
+    <div class="modal-foot">
+      <span id="del-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-delete">取消</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="zdr-toast" class="toast" hidden></div>
+
+<!-- 正文配图展卷放大灯箱 -->
+<div id="ink-lightbox" class="ink-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <img id="ink-lightbox-img" src="" alt="">
+  <div id="ink-lightbox-cap" class="ink-lightbox-cap"></div>
+</div>
+
+<!-- 互动角色伙伴舞台 -->
+<div class="mascot-stage" aria-live="polite">
+  <div id="mascot-actor" class="mascot-actor" role="region" aria-label="网页互动角色助手">
+    <div id="mascot-bubble" class="mascot-bubble" hidden>
+      <div id="mascot-bubble-name" class="mascot-bubble-name">🐟 大肥鱼</div>
+      <div id="mascot-bubble-text"></div>
+    </div>
+    <div id="mascot-menu" class="mascot-menu">
+      <button type="button" class="mascot-mbtn" data-m-act="random">🎲 随机看一篇</button>
+      <button type="button" class="mascot-mbtn" data-m-act="trick">🤸 表演特技</button>
+      <button type="button" id="mascot-btn-char" class="mascot-mbtn" data-m-act="char">📦 换小木箱</button>
+      <button type="button" id="mascot-btn-patrol" class="mascot-mbtn" data-m-act="patrol">📌 停在原地</button>
+      <button type="button" class="mascot-mbtn" data-m-act="top">⬆️ 回到顶部</button>
+      <button type="button" class="mascot-mbtn" data-m-act="hide">➖ 暂时收起</button>
+    </div>
+    <div id="mascot-shadow" class="mascot-shadow"></div>
+    <div id="mascot-body-wrap" class="mascot-body-wrap">
+      <div id="mascot-sprite" class="mascot-sprite"></div>
+    </div>
+    <div id="mascot-fx-layer" class="mascot-fx-layer"></div>
+  </div>
+</div>
+<button type="button" id="mascot-recall" class="mascot-recall" hidden>🐟 召唤大肥鱼</button>
+
+<script src="../assets/app.js"></script>
+</body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍” · ZDR 的笔记</title>
+<meta name="description" content="报错说「不符合资格」，第一反应都是换节点。其实它看的是你 Google 账号在服务条款页上挂的那个国家——三道门，各修各的。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍”">
+<meta property="og:description" content="报错说「不符合资格」，第一反应都是换节点。其实它看的是你 Google 账号在服务条款页上挂的那个国家——三道门，各修各的。">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>📝</text></svg>">
+<link rel="alternate" type="application/atom+xml" title="ZDR 的笔记" href="../feed.xml">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('zdr_theme');
+    if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root=".." data-page="note" data-slug="antigravity-eligibility" data-title="Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍”">
+<div id="ink-progress" class="ink-progress"></div>
+<div class="ink-backdrop" aria-hidden="true">
+  <svg class="ink-mountains" viewBox="0 0 1440 340" preserveAspectRatio="none">
+    <path fill="var(--mountain-0)" d="M0,198L120,174C240,150,480,108,720,118C960,128,1200,186,1320,202L1440,218L1440,340L0,340Z"></path>
+    <path fill="var(--mountain-1)" d="M0,242L80,226C160,210,320,178,480,183.3C640,189,800,231,960,226C1120,221,1280,167,1360,140.7L1440,114L1440,340L0,340Z"></path>
+    <g class="ink-boat" opacity="0.46">
+      <path fill="var(--ink)" d="M238,255 Q262,265 288,254 L281,260 Q262,266 244,260 Z"></path>
+      <path fill="var(--ink)" d="M261,256 L263,245 L268,250 L265,256 Z"></path>
+      <path stroke="var(--ink)" stroke-width="1.1" fill="none" d="M256,247 Q263,242 271,247"></path>
+    </g>
+    <path fill="var(--mountain-2)" d="M0,274L96,263.3C192,253,384,231,576,236.7C768,242,960,274,1152,268.7C1344,263,1392,231,1440,215.3L1440,340L0,340Z"></path>
+  </svg>
+</div>
+<canvas id="ink-canvas" aria-hidden="true"></canvas>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html"><span class="seal-mini">归卷</span><span>ZDR 的笔记</span></a>
+    <div class="top-actions">
+      <button type="button" id="btn-new-note" class="btn btn-primary owner-only">＋ 传入笔记</button>
+      <button type="button" id="btn-git-push" class="btn owner-only" hidden title="使用本地令牌将当前改动提交并推送到 GitHub">☁️ 同步到 GitHub</button>
+      <button type="button" id="btn-edit-note" class="btn owner-only">✏️ 编辑</button><button type="button" id="btn-delete-note-page" class="btn btn-danger owner-only">🗑 删除笔记</button>
+      <span id="owner-badge" class="owner-pill" hidden>🔓 <span id="owner-name">站长</span>
+        <button type="button" id="btn-owner-logout" class="link-btn" style="margin-left:4px">退出</button>
+      </span>
+      <button type="button" id="btn-owner-login" class="btn" hidden>🔒 站长管理</button>
+      <button type="button" id="btn-ink-fx" class="btn btn-icon" title="切换水墨动态背景">🖌️ 墨韵</button>
+      <button type="button" id="btn-theme" class="btn btn-icon" aria-label="切换夜墨深色模式">🌙 夜墨</button>
+    </div>
+  </div>
+</nav>
+<div id="sync-banner" class="sync-banner" hidden></div>
+<main>
+  <aside class="toc-rail" aria-label="章回卷目"><div class="toc-rail-title"><span>📜 本篇章回</span></div><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="一、三道门，各管各的">一、三道门，各管各的</a></li><li><a class="toc-h2" href="#sec-2" title="二、七种报错，先对号">二、七种报错，先对号</a></li><li><a class="toc-h2" href="#sec-3" title="三、按顺序动手">三、按顺序动手</a></li><li><a class="toc-h3" href="#sec-4" title="先确认“国籍”">先确认“国籍”</a></li><li><a class="toc-h3" href="#sec-5" title="再处理验证循环">再处理验证循环</a></li><li><a class="toc-h3" href="#sec-6" title="清掉本地残留">清掉本地残留</a></li><li><a class="toc-h3" href="#sec-7" title="把流量接进隧道">把流量接进隧道</a></li><li><a class="toc-h2" href="#sec-8" title="四、四个坑：症状指错了地方">四、四个坑：症状指错了地方</a></li><li><a class="toc-h3" href="#sec-9" title="端口方言：它只说 HTTP">端口方言：它只说 HTTP</a></li><li><a class="toc-h3" href="#sec-10" title="TLS handshake timeout：请求根本没出隧道">TLS handshake timeout：请求根本没出隧道</a></li><li><a class="toc-h3" href="#sec-11" title="198.18.x.x：假地址说明流量进去了">198.18.x.x：假地址说明流量进去了</a></li><li><a class="toc-h3" href="#sec-12" title="更新之后：补丁没了，跑一次 Repair">更新之后：补丁没了，跑一次 Repair</a></li><li><a class="toc-h2" href="#sec-13" title="五、边界">五、边界</a></li><li><a class="toc-h2" href="#sec-14" title="六、最后一问">六、最后一问</a></li><li><a class="toc-h2" href="#sec-15" title="附录">附录</a></li></ul></aside>
+  <article class="sheet">
+    <img class="hero" src="../assets/antigravity-eligibility/cover-ag-wide.png" alt="封面">
+    <div class="note">
+      <h1>Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍”</h1>
+      <div class="meta"><span>2026-11-26</span><a class="tag tag-col" href="../index.html#col=AI%20%E5%85%B5%E5%99%A8%E8%B0%B1" title="查看《AI 兵器谱》专栏全部手札">📜 专栏 · AI 兵器谱</a><span class="tag">Antigravity</span><span class="tag">Gemini</span><span class="tag">网络排查</span></div>
+      <details class="toc-inline"><summary>📜 展开本篇章回目录（共 15 节）</summary><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="一、三道门，各管各的">一、三道门，各管各的</a></li><li><a class="toc-h2" href="#sec-2" title="二、七种报错，先对号">二、七种报错，先对号</a></li><li><a class="toc-h2" href="#sec-3" title="三、按顺序动手">三、按顺序动手</a></li><li><a class="toc-h3" href="#sec-4" title="先确认“国籍”">先确认“国籍”</a></li><li><a class="toc-h3" href="#sec-5" title="再处理验证循环">再处理验证循环</a></li><li><a class="toc-h3" href="#sec-6" title="清掉本地残留">清掉本地残留</a></li><li><a class="toc-h3" href="#sec-7" title="把流量接进隧道">把流量接进隧道</a></li><li><a class="toc-h2" href="#sec-8" title="四、四个坑：症状指错了地方">四、四个坑：症状指错了地方</a></li><li><a class="toc-h3" href="#sec-9" title="端口方言：它只说 HTTP">端口方言：它只说 HTTP</a></li><li><a class="toc-h3" href="#sec-10" title="TLS handshake timeout：请求根本没出隧道">TLS handshake timeout：请求根本没出隧道</a></li><li><a class="toc-h3" href="#sec-11" title="198.18.x.x：假地址说明流量进去了">198.18.x.x：假地址说明流量进去了</a></li><li><a class="toc-h3" href="#sec-12" title="更新之后：补丁没了，跑一次 Repair">更新之后：补丁没了，跑一次 Repair</a></li><li><a class="toc-h2" href="#sec-13" title="五、边界">五、边界</a></li><li><a class="toc-h2" href="#sec-14" title="六、最后一问">六、最后一问</a></li><li><a class="toc-h2" href="#sec-15" title="附录">附录</a></li></ul></details>
+      
+      <p>11 月 25 日下午，我把 Antigravity 装好，登录，屏幕上出现两行字：</p><blockquote><p>Sorry, this account is ineligible to use Antigravity</p><p>Your current account is not eligible for Antigravity, because it is not currently available in your location.</p></blockquote><p>第一反应是网络。换节点、切全局、挑美区机房，一轮折腾下来，那两行字一个字都没变。</p><p>因为它在看的不是你的连接从哪儿进来。它看的是这个 Google 账号在服务条款页上挂的那个国家。</p><p>这句话只有一行，但它背后是三道互不相通的门。时间之所以会耗光，通常不是门太难开，是在修错的那一道。</p><figure><img src="../assets/antigravity-eligibility/ag-doors.png" alt="三道门：资格看账号，后端看请求，条款看你拿什么在调它" loading="lazy"><figcaption>三道门：资格看账号，后端看请求，条款看你拿什么在调它</figcaption></figure><h2 id="sec-1">一、三道门，各管各的</h2><p>门一是资格检查。官方 FAQ 列了五项：国家/地区关联、年龄、账号类型、账号验证、有没有条款标记。五项里只有第一项和“你在哪儿”有关，而它认的是 policies.google.com/terms 页面上显示的那个国家。Google 工作人员在开发者论坛里说得很直白：不是 IP，不是 Google Play 国家，也不是账单地址。</p><p>门二在后端。界面能起来，是因为界面在本地；模型列表和对话要打到 <code>cloudaicompanion.googleapis.com</code>。这一跳发生在服务器那一侧，它会按请求的出口再判一次。日志里那行 403 就是这儿来的：</p><div class="code-wrap"><div class="code-bar"><span class="code-lang">墨笺</span><button type="button" class="code-copy" aria-label="复制代码">拓印代码</button></div><pre><code>ERROR: PERMISSION_DENIED (code 403): Your current account is not eligible for
+Gemini Code Assist for individuals because it is not currently available in your location.
+reason: UNSUPPORTED_LOCATION, domain: cloudaicompanion.googleapis.com, error_number: 1008</code></pre></div><p>门三不是技术问题，是条款。滥用检查在共享的后端层，附加条款第 6 条禁止“把本服务与并非由我们提供的产品搭配使用”，并且点名了 OpenClaw 配 Antigravity OAuth 这种用法。它的后果不是“不能用”，是“哪天不能用”。</p><p>三道门叠在一起，会得到一个反直觉的结论：<strong>门一看账号，门二看请求，这两件事不重叠。</strong> 所以“界面能开、模型能选、一问就报错”不是 bug，是一种可以稳定复现的状态。谁把它当 bug 修，就会一直在门口打转。</p><p>这套设计有个好处：IP 会变，账号不会。按账号判，结果可复现、可申诉，也能和套餐与计费对上。</p><p>顺带记个数。FAQ 的支持列表是 224 个国家和地区：美洲 51、欧洲 47、非洲 56、亚洲 43、大洋洲和南极洲 27。截至 2026 年 10 月 30 日，中国大陆、香港、俄罗斯、白俄罗斯、摩尔多瓦、伊朗、叙利亚、朝鲜、古巴不在里面；乌克兰在。早期流传的“乌克兰不支持”“200 多个国家”两处都已过时——这类清单会变，只认实时的那一份。</p><h2 id="sec-2">二、七种报错，先对号</h2><div class="tablewrap"><table><thead><tr><th>报错（截取）</th><th>它在说什么</th><th>先修哪儿</th></tr></thead><tbody><tr><td><code>ineligible to use Antigravity</code></td><td>资格检查没过；第二行带 location 就是国家问题</td><td>门一</td></tr><tr><td><code>not available in your location</code></td><td>账号国家不在列表，或刚改完还没同步</td><td>门一</td></tr><tr><td><code>Eligibility check failed</code>（CLI）</td><td>登录成功了，账号检查没过；后端是 403 <code>VALIDATION_REQUIRED</code>，不一定是地区封锁</td><td>门一 + 验证</td></tr><tr><td><code>Further action is required</code></td><td>地区这一关已经过了，卡在账号验证；最常见的形态是死循环</td><td>验证</td></tr><tr><td><code>not eligible for ... AI plans</code></td><td>这是套餐权益，不是登录界面；只看国家和年龄</td><td>门一（套餐）</td></tr><tr><td><code>unexpected issue setting up your account</code></td><td>设置阶段挂了：令牌残留、改区没生效、续费延迟</td><td>本地重置</td></tr><tr><td><code>Gemini has been disabled ... Terms of Service</code></td><td>条款封禁，三个产品一起中招</td><td>门三</td></tr></tbody></table></div><p>第四条值得单独说一句。Google 工作人员的回复是：看到这个界面而不是地区提示，说明地区已经通过，卡的是账号的安全与验证检查。所以在这一条上换节点、改国家，全是白费。</p><h2 id="sec-3">三、按顺序动手</h2><h3 id="sec-4">先确认“国籍”</h3><p>打开 policies.google.com/terms，看页面上写的国家。</p><p>在列表里，直接跳到下一节。不在列表里、而它确实不是你现在的居住地（搬过家、账号在别处注册），用国家/地区关联表单去更正。不在列表里、而你就住在那里——到这儿就结束了，这个账号现在用不了。</p><p>那张表是用来更正真实国家的，不是绕开可用性的工具。填一个不存在的居住地，等于在账号上留一笔以后要还的债。</p><p>年龄这一关在同一个地方：18 岁以上，去 myaccount.google.com/age-verification。可能要证件或信用卡；信用卡是授权不是扣款，证件在确认出生日期之后删除。刚改过年龄的，Google 说要等 24 到 48 小时才同步。</p><h3 id="sec-5">再处理验证循环</h3><p>这条最反直觉：<strong>验证可能验到了别的账号上</strong>。</p><p>浏览器里登着多个 Google 账号时，你在应用里点 Verify，跳过去的那一次，未必作用在你以为的那个会话上。结果是浏览器显示“验证成功”，应用里还是同一句提示——一个看起来无解的死循环。</p><p>做法很土：退出所有其他账号，只留一个；或者干脆开隐私窗口，只登那一个。确认两步验证开着，恢复手机号是普通号码。验完别急着点第二次，等几分钟（用多个账号试过的，等 30 到 60 分钟），把应用完全退出（托盘里也退）再重开。</p><p>如果浏览器停在 <code>accounts.google.com/signin/continue</code> 显示 500 或“We couldn&#x27;t verify your info”：别再顺着跳转走，直接开年龄验证页做完；同时关掉 VPN、代理和那些会改请求头的扩展，它们会让验证页认不出你。</p><h3 id="sec-6">清掉本地残留</h3><p>应用里点“退出登录”不撤销服务器端的授权。去 myaccount.google.com/permissions，把 Antigravity 移除。</p><p>然后在应用里按 <code>Ctrl+Shift+P</code>，跑一次 Antigravity: Reset Onboarding；命令行里 <code>/logout</code>、<code>agy update</code> 再来。网上流传的删 <code>auth-tokens</code> 目录是社区办法，官方文档没写，非删不可的话先确认那个目录真的存在。</p><h3 id="sec-7">把流量接进隧道</h3><p>到这里才轮到代理。先说清楚它是什么：它不是 VPN，不改系统路由，只在几个进程启动时加载一个 <code>version.dll</code>，读同目录的 <code>config.json</code>，把连接的目标改写到本机端口。</p><figure><img src="../assets/antigravity-eligibility/ag-chain.png" alt="代理链路：只改名单里的进程，系统其他流量一概不动" loading="lazy"><figcaption>代理链路：只改名单里的进程，系统其他流量一概不动</figcaption></figure><p>最后落在机器上的是这么一段，三处都能单独把人卡住：</p><div class="code-wrap"><div class="code-bar"><span class="code-lang">JSON</span><button type="button" class="code-copy" aria-label="复制代码">拓印代码</button></div><pre><code class="language-json">{
+  &quot;proxy&quot;: { &quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: 18787, &quot;type&quot;: &quot;http&quot; },
+  &quot;child_injection&quot;: true,
+  &quot;target_processes&quot;: [&quot;Antigravity.exe&quot;, &quot;language_server.exe&quot;, &quot;language_server_windows&quot;, &quot;node.exe&quot;]
+}</code></pre></div><ul><li><code>type</code> 写 <code>socks5</code> 还是 <code>http</code>，得看那个端口说什么方言。混合端口两种都行，HTTP 专用端口必须写 <code>http</code>。写错的表现是握手一直被关闭，看起来像节点挂了。</li><li><code>target_processes</code> 里必须有 <code>language_server.exe</code>。少了它，界面走代理、后端直连，症状正好是“能开、不能问”。</li><li><code>port: 0</code> 是全部直连，等于把开关关掉。</li><li>这个 DLL 只在进程启动时读配置。改完必须重启应用，改完就试是最常见的白忙一场。</li></ul><p>还有一条不太像技术问题的规矩：补丁的母本目录必须放在安装目录之外。应用更新会覆盖安装目录，母本放在里面就一起被删了。</p><p>顺带回答一个常被问的：免费账号可以用。判据是能不能打开 Google AI Studio——能打开，说明这个账号和这条链路都活着。</p><h2 id="sec-8">四、四个坑：症状指错了地方</h2><p>下面四个都是我实际踩过的，共同点是：报错指向的位置，都不是病灶。</p><h3 id="sec-9">端口方言：它只说 HTTP</h3><figure><img src="../assets/antigravity-eligibility/ag-port.png" alt="同一个端口：SOCKS5 无响应，HTTP CONNECT 回 200" loading="lazy"><figcaption>同一个端口：SOCKS5 无响应，HTTP CONNECT 回 200</figcaption></figure><p>这张诊断值得记住：18787 对 SOCKS5 无响应、连接被关闭；换成 HTTP CONNECT，回 200。结论只有一句——这个端口只说 HTTP。另一个 7890 不是“没配好”，是压根没有进程在那个端口上监听。</p><p>配置里原本写的是 <code>socks5</code> + <code>7890</code>，两处都不对。改成 <code>http</code> + <code>18787</code>，握手才通。</p><p>一个端口同时支持两种协议很常见，但“支持”和“默认”是两件事。工具的默认值，不等于你手上那个代理的默认值。</p><h3 id="sec-10">TLS handshake timeout：请求根本没出隧道</h3><figure><img src="../assets/antigravity-eligibility/ag-tls.png" alt="Error Loading Models：请求卡在 TLS 握手，模型列表因此是空的" loading="lazy"><figcaption>Error Loading Models：请求卡在 TLS 握手，模型列表因此是空的</figcaption></figure><p>应用更新之后，模型列表刷不出来，弹的是这一行：</p><div class="code-wrap"><div class="code-bar"><span class="code-lang">墨笺</span><button type="button" class="code-copy" aria-label="复制代码">拓印代码</button></div><pre><code>failed to get load code assist response:
+Post &quot;https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist&quot;:
+Post &quot;https://oauth2.googleapis.com/token&quot;: net/http: TLS handshake timeout</code></pre></div><p>三个细节。<code>net/http</code> 说明发请求的是那个 Go 写的后端进程，不是界面。TLS handshake 卡住，说明 TCP 连上了、握手没完成——这是“隧道不通”的形状，不是“账号不符”。而“界面能开”这件事，从头到尾都不是“能用”的证据。</p><p>处理顺序：先重启代理软件，再跑一次 <code>doctor.ps1 -Action Repair</code>，最后才开应用。</p><h3 id="sec-11">198.18.x.x：假地址说明流量进去了</h3><p>代理软件用一个保留网段做假地址：198.18.0.0/15，叫 FakeIP。应用以为自己在连真域名，实际连的是本地代理，由它接管。</p><p>所以报错里出现 198.18.x.x，是在告诉你一件好事：流量进去了，坏的是隧道那一头。排错方向立刻从“应用坏了”改成“代理链路坏了”——这是两个成本差十倍的方向。</p><p>反过来，如果报错是域名解析失败、或者连一个真实 IP 超时，那才说明根本没进代理。</p><h3 id="sec-12">更新之后：补丁没了，跑一次 Repair</h3><figure><img src="../assets/antigravity-eligibility/ag-doctor.png" alt="体检全绿：补丁在位、端口可达、名单覆盖到六个进程" loading="lazy"><figcaption>体检全绿：补丁在位、端口可达、名单覆盖到六个进程</figcaption></figure><p>这份输出值得逐行看：补丁文件齐全、架构对得上、config 解析成功、<code>127.0.0.1:18787 (http)</code> 可达、名单覆盖 <code>agy.exe</code>、<code>language_server.exe</code>、<code>language_server_windows</code>、<code>Antigravity.exe</code>、<code>Antigravity IDE.exe</code>、<code>node.exe</code>，FakeIP 开着。结论一行：一切正常。</p><p>它同时说明另一件事：这套东西的健康状况是可以被检查的，不必靠“打开试试”。退出码只有四种：0 健康、1 需修复、2 修复未完成、3 环境问题。看到 3 就别再动配置了，那不是配置的问题。</p><h2 id="sec-13">五、边界</h2><p>这套办法能让一个账号在这台机器上跑起来，但它不改变条款。</p><p>附加条款第 6 条还在那儿。2026 年 2 月 27 日，Google 在 gemini-cli 的讨论区里给过恢复流程：对近期被标记的账号做过一次系统范围的自动解封；今后被标记的会收到一封邮件，和一条指向 Google 表单的错误信息；读完条款、重新确认遵守，账号通过定期同步恢复，通常一两天；第二次违规是永久封禁。</p><p>还有一句要记住：滥用检查在共享的后端层，所以 Antigravity、Gemini CLI、Code Assist 共用同一个标记。在应用、CLI、IDE 之间换着试，清不掉它。</p><p>边界也很明确。<code>agy -p</code> 的无头模式给自己的脚本和 CI 用，是允许的；把 <code>agy</code> 包进第三方编码代理、或者自动轮换账号，不支持。正经要上生产，路是 Gemini Enterprise 或者 AI Studio 的 API key。</p><p>把“能不能用”当成配置问题，比当成立场问题好办得多。但如果这套流程要长期跑，最好别把工作建在这条路上。</p><h2 id="sec-14">六、最后一问</h2><figure><img src="../assets/antigravity-eligibility/ag-ok.png" alt="输入框里模型已可选：Gemini 3.8 Flash" loading="lazy"><figcaption>输入框里模型已可选：Gemini 3.8 Flash</figcaption></figure><p>回头看花掉的时间：装代理不到二十分钟，剩下的全在搞明白那两行字到底在说什么。</p><p>所以排错最贵的一步，不是修，是判断该修哪一层。修错一层，你会攒下一堆“我也照做了”的无效经验，最后开始怀疑是运气问题。</p><h2 id="sec-15">附录</h2><ul><li><a href="https://antigravity.google/docs/faq" target="_blank" rel="noopener">Antigravity FAQ</a>：支持地区、年龄、第三方软件、无头模式</li><li><a href="https://antigravity.google/terms" target="_blank" rel="noopener">Antigravity 附加条款</a>第 6 条</li><li><a href="https://github.com/google-gemini/gemini-cli/discussions/20632" target="_blank" rel="noopener">Google 关于封禁与恢复的帖子</a></li><li><a href="https://github.com/google-antigravity/antigravity-cli/issues/785" target="_blank" rel="noopener">CLI 403 的用户日志</a></li><li><a href="https://github.com/yuaotian/antigravity-proxy" target="_blank" rel="noopener">antigravity-proxy</a>：本文用的补丁</li><li><a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener">账号国家关联表单</a></li><li><a href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener">年龄验证</a></li></ul><p>文中截图来自作者本机，2026 年 11 月 25 日，项目名、用户名与对话内容均已隐去；示意图为作者自绘。可用性以官方页面为准。</p>
+      
+      <div class="attach">
+        <span>📜 收录于《AI 兵器谱》卷宗 · 江湖手札</span>
+        <a href="../index.html">← 归还藏经阁首页</a>
+      </div>
+    </div>
+  </article>
+
+  <nav class="post-nav" aria-label="上下篇翻页"><a class="post-nav-card prev" href="gpt-purchase.html"><span class="post-nav-kicker">← 上一篇手札 · 海外订阅通关录</span><span class="post-nav-title">付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐</span></a><div class="post-nav-empty"></div></nav>
+</main>
+<footer class="site"><div class="wrap">© 2026 ZDR 的笔记 · 水墨江湖藏经阁</div></footer>
+
+<!-- 站长权限验证弹窗 -->
+<div id="modal-auth" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-head">
+      <h3 id="auth-title">🔒 站长个人权限验证</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-auth" aria-label="关闭">×</button>
+    </div>
+    <form id="form-auth">
+      <div class="field">
+        <p id="auth-mode-desc" class="field-help" style="margin:0 0 12px;font-size:13.5px"></p>
+        <label for="auth-token-input">管理凭证</label>
+        <input id="auth-token-input" type="password" class="input" autocomplete="off" placeholder="输入管理口令或 GitHub Token">
+      </div>
+      <div class="modal-foot">
+        <span id="auth-status" class="status-msg"></span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" data-close-modal="modal-auth">取消</button>
+          <button type="submit" id="btn-auth-submit" class="btn btn-primary">验证并登录</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 传入 / 编辑笔记弹窗 -->
+<div id="modal-editor" class="modal-backdrop" hidden>
+  <div class="modal-panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal-head">
+      <h3 id="editor-modal-title">传入笔记（支持 Markdown / 图片 / 视频）</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-editor" aria-label="关闭">×</button>
+    </div>
+
+    <div class="dropzone" id="media-dropzone">
+      <div class="dropzone-actions">
+        <button type="button" id="btn-import-md" class="btn">📄 导入 .md 笔记文件</button>
+        <button type="button" id="btn-pick-media" class="btn btn-primary">🎬 上传视频 / 图片</button>
+        <input id="input-import-md" type="file" accept=".md,text/markdown,text/plain" hidden>
+        <input id="input-upload-media" type="file" multiple accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.mov,.m4v,.ogg" hidden>
+      </div>
+      <div class="field-help">支持直接把 <code>.md</code> 笔记、<code>.mp4 / .webm / .mov</code> 视频或图片拖入此处；也可在正文框内 <code>Ctrl+V</code> 粘贴截图</div>
+    </div>
+
+    <div id="staged-list" class="staged-list"></div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-title">标题 *</label>
+        <input id="note-title" type="text" class="input" placeholder="例如：Unity 渲染管线实测与视频演示">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-slug">URL 标识 (slug) *</label>
+        <input id="note-slug" type="text" class="input" placeholder="例如：unity-urp-demo">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-column">所属专栏（可点选现有卷宗或直接输入新专栏名）</label>
+        <input id="note-column" type="text" list="column-datalist" class="input" placeholder="例如：海外订阅通关录 / AI 兵器谱 / Unity 机关术">
+        <datalist id="column-datalist">
+          <option value="海外订阅通关录"></option>
+          <option value="AI 兵器谱"></option>
+          <option value="Unity 机关术"></option>
+          <option value="江湖杂谈"></option>
+        </datalist>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-tags">标签（英文或中文逗号分隔）</label>
+        <input id="note-tags" type="text" class="input" placeholder="例如：Unity, 视频演示, 实测">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-summary">一句话摘要（显示在首页卡片）</label>
+        <input id="note-summary" type="text" class="input" placeholder="简短描述这篇笔记解决的核心问题…">
+      </div>
+      <div class="field" style="margin:0;display:grid;grid-template-columns:1fr 90px 1fr;gap:10px">
+        <div>
+          <label for="note-date">日期</label>
+          <input id="note-date" type="date" class="input">
+        </div>
+        <div>
+          <label for="note-order">权重</label>
+          <input id="note-order" type="number" class="input" value="0" title="越大越靠前，负数沉底">
+        </div>
+        <div>
+          <label for="note-cover">封面路径</label>
+          <input id="note-cover" type="text" class="input" placeholder="images/cover.png">
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <div class="editor-tabs">
+        <div class="tab-group">
+          <button type="button" id="tab-write" class="tab-btn active">Markdown 正文</button>
+          <button type="button" id="tab-preview" class="tab-btn">实时预览（含视频播放）</button>
+        </div>
+        <span class="field-help" style="margin:0">视频语法：<code>![说明](videos/xxx.mp4)</code> 或 B 站 / YouTube 链接</span>
+      </div>
+      <textarea id="note-body" class="textarea editor-textarea" placeholder="在这里输入 Markdown 正文…&#10;&#10;插入视频示例：&#10;![演示说明](videos/demo.mp4)"></textarea>
+      <div id="note-preview" class="preview-box note" hidden></div>
+    </div>
+
+    <div class="modal-foot">
+      <span id="editor-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-editor">取消</button>
+        <button type="button" id="btn-save-note" class="btn btn-primary">🚀 保存并发布</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div id="modal-delete" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+    <div class="modal-head">
+      <h3 id="del-modal-title">🗑 确认删除笔记</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-delete" aria-label="关闭">×</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:15px">确定要永久删除以下笔记及其附属图片/视频目录吗？</p>
+    <p style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:14.5px" id="del-note-title"></p>
+    <div class="modal-foot">
+      <span id="del-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-delete">取消</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="zdr-toast" class="toast" hidden></div>
+
+<!-- 正文配图展卷放大灯箱 -->
+<div id="ink-lightbox" class="ink-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <img id="ink-lightbox-img" src="" alt="">
+  <div id="ink-lightbox-cap" class="ink-lightbox-cap"></div>
+</div>
+
+<!-- 互动角色伙伴舞台 -->
+<div class="mascot-stage" aria-live="polite">
+  <div id="mascot-actor" class="mascot-actor" role="region" aria-label="网页互动角色助手">
+    <div id="mascot-bubble" class="mascot-bubble" hidden>
+      <div id="mascot-bubble-name" class="mascot-bubble-name">🐟 大肥鱼</div>
+      <div id="mascot-bubble-text"></div>
+    </div>
+    <div id="mascot-menu" class="mascot-menu">
+      <button type="button" class="mascot-mbtn" data-m-act="random">🎲 随机看一篇</button>
+      <button type="button" class="mascot-mbtn" data-m-act="trick">🤸 表演特技</button>
+      <button type="button" id="mascot-btn-char" class="mascot-mbtn" data-m-act="char">📦 换小木箱</button>
+      <button type="button" id="mascot-btn-patrol" class="mascot-mbtn" data-m-act="patrol">📌 停在原地</button>
+      <button type="button" class="mascot-mbtn" data-m-act="top">⬆️ 回到顶部</button>
+      <button type="button" class="mascot-mbtn" data-m-act="hide">➖ 暂时收起</button>
+    </div>
+    <div id="mascot-shadow" class="mascot-shadow"></div>
+    <div id="mascot-body-wrap" class="mascot-body-wrap">
+      <div id="mascot-sprite" class="mascot-sprite"></div>
+    </div>
+    <div id="mascot-fx-layer" class="mascot-fx-layer"></div>
+  </div>
+</div>
+<button type="button" id="mascot-recall" class="mascot-recall" hidden>🐟 召唤大肥鱼</button>
+
+<script src="../assets/app.js"></script>
+</body></html>

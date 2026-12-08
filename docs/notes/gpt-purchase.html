@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐 · ZDR 的笔记</title>
+<meta name="description" content="订阅页弹出 decline，多数人第一反应是换卡。真正被核对的是三样东西有没有指向同一个国家——出口 IP、浏览器指纹、卡的 BIN 与账单地址。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐">
+<meta property="og:description" content="订阅页弹出 decline，多数人第一反应是换卡。真正被核对的是三样东西有没有指向同一个国家——出口 IP、浏览器指纹、卡的 BIN 与账单地址。">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>📝</text></svg>">
+<link rel="alternate" type="application/atom+xml" title="ZDR 的笔记" href="../feed.xml">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('zdr_theme');
+    if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body data-root=".." data-page="note" data-slug="gpt-purchase" data-title="付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐">
+<div id="ink-progress" class="ink-progress"></div>
+<div class="ink-backdrop" aria-hidden="true">
+  <svg class="ink-mountains" viewBox="0 0 1440 340" preserveAspectRatio="none">
+    <path fill="var(--mountain-0)" d="M0,198L120,174C240,150,480,108,720,118C960,128,1200,186,1320,202L1440,218L1440,340L0,340Z"></path>
+    <path fill="var(--mountain-1)" d="M0,242L80,226C160,210,320,178,480,183.3C640,189,800,231,960,226C1120,221,1280,167,1360,140.7L1440,114L1440,340L0,340Z"></path>
+    <g class="ink-boat" opacity="0.46">
+      <path fill="var(--ink)" d="M238,255 Q262,265 288,254 L281,260 Q262,266 244,260 Z"></path>
+      <path fill="var(--ink)" d="M261,256 L263,245 L268,250 L265,256 Z"></path>
+      <path stroke="var(--ink)" stroke-width="1.1" fill="none" d="M256,247 Q263,242 271,247"></path>
+    </g>
+    <path fill="var(--mountain-2)" d="M0,274L96,263.3C192,253,384,231,576,236.7C768,242,960,274,1152,268.7C1344,263,1392,231,1440,215.3L1440,340L0,340Z"></path>
+  </svg>
+</div>
+<canvas id="ink-canvas" aria-hidden="true"></canvas>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html"><span class="seal-mini">归卷</span><span>ZDR 的笔记</span></a>
+    <div class="top-actions">
+      <button type="button" id="btn-new-note" class="btn btn-primary owner-only">＋ 传入笔记</button>
+      <button type="button" id="btn-git-push" class="btn owner-only" hidden title="使用本地令牌将当前改动提交并推送到 GitHub">☁️ 同步到 GitHub</button>
+      <button type="button" id="btn-edit-note" class="btn owner-only">✏️ 编辑</button><button type="button" id="btn-delete-note-page" class="btn btn-danger owner-only">🗑 删除笔记</button>
+      <span id="owner-badge" class="owner-pill" hidden>🔓 <span id="owner-name">站长</span>
+        <button type="button" id="btn-owner-logout" class="link-btn" style="margin-left:4px">退出</button>
+      </span>
+      <button type="button" id="btn-owner-login" class="btn" hidden>🔒 站长管理</button>
+      <button type="button" id="btn-ink-fx" class="btn btn-icon" title="切换水墨动态背景">🖌️ 墨韵</button>
+      <button type="button" id="btn-theme" class="btn btn-icon" aria-label="切换夜墨深色模式">🌙 夜墨</button>
+    </div>
+  </div>
+</nav>
+<div id="sync-banner" class="sync-banner" hidden></div>
+<main>
+  <aside class="toc-rail" aria-label="章回卷目"><div class="toc-rail-title"><span>📜 本篇章回</span></div><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="一、它到底在核对什么">一、它到底在核对什么</a></li><li><a class="toc-h2" href="#sec-2" title="二、第一层：IP">二、第一层：IP</a></li><li><a class="toc-h2" href="#sec-3" title="三、第二层：浏览器">三、第二层：浏览器</a></li><li><a class="toc-h2" href="#sec-4" title="四、第三层：卡">四、第三层：卡</a></li><li><a class="toc-h2" href="#sec-5" title="五、顺序比细节重要">五、顺序比细节重要</a></li><li><a class="toc-h2" href="#sec-6" title="六、代价">六、代价</a></li><li><a class="toc-h2" href="#sec-7" title="七、最后">七、最后</a></li></ul></aside>
+  <article class="sheet">
+    <img class="hero" src="../assets/gpt-purchase/cover.png" alt="封面">
+    <div class="note">
+      <h1>付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐</h1>
+      <div class="meta"><span>2026-11-27</span><a class="tag tag-col" href="../index.html#col=%E6%B5%B7%E5%A4%96%E8%AE%A2%E9%98%85%E9%80%9A%E5%85%B3%E5%BD%95" title="查看《海外订阅通关录》专栏全部手札">📜 专栏 · 海外订阅通关录</a><span class="tag">支付</span><span class="tag">ChatGPT</span><span class="tag">代理</span><span class="tag">实测</span></div>
+      <details class="toc-inline"><summary>📜 展开本篇章回目录（共 7 节）</summary><ul class="toc-list"><li><a class="toc-h2" href="#sec-1" title="一、它到底在核对什么">一、它到底在核对什么</a></li><li><a class="toc-h2" href="#sec-2" title="二、第一层：IP">二、第一层：IP</a></li><li><a class="toc-h2" href="#sec-3" title="三、第二层：浏览器">三、第二层：浏览器</a></li><li><a class="toc-h2" href="#sec-4" title="四、第三层：卡">四、第三层：卡</a></li><li><a class="toc-h2" href="#sec-5" title="五、顺序比细节重要">五、顺序比细节重要</a></li><li><a class="toc-h2" href="#sec-6" title="六、代价">六、代价</a></li><li><a class="toc-h2" href="#sec-7" title="七、最后">七、最后</a></li></ul></details>
+      
+      <p>付款页上那句 <code>Your card was declined</code>，我见过三种反应：换一张卡、打电话问银行、再换一张卡。</p><p>钱其实一直在。被拒的是&quot;这一笔看起来不像一个正常的当地用户&quot;——而这跟余额、跟卡能不能用，是两件事。</p><h2 id="sec-1">一、它到底在核对什么</h2><p>支付网关不问你护照号，它算一个概率：这笔交易像不像这个国家的正常消费者。输入有三个：</p><ul><li><strong>出口 IP</strong>：属于哪个国家，ASN 是家宽（ISP）还是机房（hosting）</li><li><strong>浏览器</strong>：时区、语言、WebRTC 暴露的真实 IP、字体与显卡指纹、这个环境里的历史登录态</li><li><strong>卡</strong>：BIN 属于哪个国家、账单地址填的是哪、持卡人姓名与账号是否对得上</li></ul><p>三个都指向同一个国家，就是一笔普通的订阅。只要有一层和另外两层打架——机房 IP 配美国卡、美国 IP 配中国时区、美国 BIN 配一个中国住址——风控模型就会把它挑出来。</p><figure><img src="../assets/gpt-purchase/align.png" alt="三层对齐：出口 IP、浏览器指纹、卡的 BIN 与账单地址" loading="lazy"><figcaption>三层对齐：出口 IP、浏览器指纹、卡的 BIN 与账单地址</figcaption></figure><p>所以这套流程的本质不是&quot;破解&quot;，是<strong>别自相矛盾</strong>。矛盾是会被算出来的。</p><h2 id="sec-2">二、第一层：IP</h2><p>机房 IP 和住宅 IP 在风控里不是一个价位的东西。云厂商的 ASN 天然带着&quot;这里是服务器&quot;的标签，同一个号段上跑着爬虫、注册机、别人被封的账号。所以哪怕国家填对了，hosting ASN 也会先被降权。</p><p>住宅代理的逻辑就是把出口放在别人家的宽带上，ASN 属于当地运营商。我用的是 ROLA-IP 这类动态住宅池，选目标国家的节点。</p><p>两个细节比&quot;买哪个套餐&quot;更影响成败：</p><p><strong>付款那几分钟必须是同一个 IP。</strong> 动态池会轮换，得挑支持粘性会话（sticky session）的用法，或者干脆按小时锁定一个出口。中途换 IP 等于自己举报自己。</p><p><strong>从注册到付款，全程同一条出口。</strong> 谷歌账号在这里注册、OpenAI 在这里登录、卡在这里绑定——三件事发生在三个 IP 上，就等于告诉对方&quot;这个人在移动&quot;。</p><h2 id="sec-3">三、第二层：浏览器</h2><p>很多人以为指纹浏览器的用处是&quot;多开&quot;。在这个场景里，它的用处是<strong>把身份固定下来</strong>。</p><p>日常那个 Chrome 里有什么：你的真实时区、中文语言偏好、一堆登录态、WebRTC 会绕过代理直连暴露真实内网 IP、还有过去几年积累的历史。这些东西和刚买的美国 IP 摆在一起，矛盾得非常明显。</p><p><a href="https://www.adspower.com/" target="_blank" rel="noopener">AdsPower</a> 这类工具做的事很朴素：一个&quot;环境&quot;一套独立的 cookie、UA、时区、语言、Canvas/WebGL 指纹，再把环境的代理指向上面那个 IP。打开这个环境，就是一个&quot;住在美国、用美国 IP 的浏览器&quot;。</p><figure><img src="../assets/gpt-purchase/money.png" alt="身份链与资金链是两条独立的线" loading="lazy"><figcaption>身份链与资金链是两条独立的线</figcaption></figure><p>规矩只有一条：<strong>一个环境 = 一个身份 = 一个 IP = 一张卡</strong>，不混用。别在这个环境里登自己的主账号——那等于把两个身份焊在一起，之后哪个出事都会牵连另一个。</p><p>环境建好先自检一遍：浏览器里查 IP 归属、查时区、查 WebRTC 有没有漏真实地址。这一步花两分钟，能省掉后面两小时的怀疑人生。</p><h2 id="sec-4">四、第三层：卡</h2><p>U 卡是预付性质的虚拟卡，卡号是美国的 BIN，钱先充进去、再刷出来。我用的这家（<a href="https://wap.roogoo.shop/register?inviteCode=a595uq" target="_blank" rel="noopener">roogoo 的邀请链接</a>，带邀请码：你开卡免费，我会有一点返佣，介意的话去掉 <code>inviteCode</code> 直接访问）开卡流程是注册、实名、开卡、入金。</p><p>卡这一层最容易错的地方，不是 BIN，是<strong>账单地址</strong>。BIN 是卡商给的，改不了；账单地址是自己填的，很多人顺手填了真实住址——美国卡配中国地址，这一条就够拒了。填卡商给的那个美国地址，和卡一致。</p><p>第二容易错的是钱怎么进去。流程是：在 <a href="https://www.okx.com/" target="_blank" rel="noopener">OKX</a> 买 USDT，提到卡商给的收款地址，到账后在卡内换成美元余额。这一段和支付本身没有关系，是两条独立的链——但它是整条流程里唯一有对手方风险的一段，后面单独说。</p><p>费用要算清楚：开卡费、充值手续费、货币转换、汇率点差，叠起来通常在小几个百分点。二十美元的订阅，别只充二十。</p><h2 id="sec-5">五、顺序比细节重要</h2><ol><li>买 IP：目标国家、住宅、能锁会话</li><li>建环境：绑代理，自检 IP / 时区 / WebRTC</li><li>注册与登录：Google 账号、OpenAI，全程不换环境</li><li>开卡入金：注册、开卡、USDT 入金、记下账单地址</li><li>付款：填卡号 + 卡商地址 + 姓名，等结果</li></ol><p>失败时按这个顺序查，别按直觉查：</p><ul><li><strong>页面根本不让进 / 提示地区不支持</strong> → 第一层，IP 的 ASN 或国别不对</li><li><strong>能进、但付款页一提交就拒</strong> → 第二层或第三层，先看时区语言，再看账单地址</li><li><strong>卡在&quot;处理中&quot;很久，最后失败</strong> → 第三层，余额、3DS 验证、或者卡商风控</li><li><strong>付款成功但账号被限</strong> → 不在这三层里，是平台的事</li></ul><p>大部分人从&quot;换卡&quot;开始查，因为卡是最容易换的东西。但顺序错了，换十张卡也没用。</p><h2 id="sec-6">六、代价</h2><p>这一节比前面五节都重要。</p><p><strong>违反平台条款。</strong> OpenAI 的服务地区限制写在条款里，用代理和异地卡订阅这件事本身就不合规。平台有权封号、有权不退款，而且它不需要给你理由。付了一年的钱，第 364 天被封，也是可能的。</p><p><strong>卡商是单点风险。</strong> 虚拟卡服务商的资金池、合规资质、跑路概率，没有一样是你控制的。别把长期余额放在里面，用多少充多少。</p><p><strong>入金的合规性是另一件事。</strong> 用加密货币给境外卡充值，在不同地区的法律定性不一样，税务和外汇也各有说法。这一段我不替你做判断。</p><p><strong>成本不低。</strong> 住宅 IP 按流量或时长计费、开卡费、充值费、汇差，加起来比订阅标价高一截。它解决的是&quot;能不能付出去&quot;，不是&quot;划不划算&quot;。</p><p><strong>还有一条更便宜的替代方案</strong>：找人代充。代价是把账号交出去，风险和上面完全不同——但对你可能更划算，这取决于你更怕封号还是更怕被盗。</p><h2 id="sec-7">七、最后</h2><p>这套流程跑通之后，你会有一个很具体的感受：为了一个本该三分钟完成的付款，你花了两小时，学到了三层风控的样子。</p><p>值不值，取决于你要的是&quot;用上&quot;，还是&quot;用得久&quot;。前者一次对齐就够，后者需要一条稳定不换的链路——同一个 IP、同一个环境、同一张卡，长期不动。</p><p>最贵的从来不是订阅费，是中间那些看起来省事、其实让你不知道自己卡在哪一步的操作。</p>
+      <aside class="series-box" aria-label="同卷专栏目录">
+        <div class="series-head">
+          <span>📜 同卷连载 · 《海外订阅通关录》</span>
+          <a href="../index.html#col=%E6%B5%B7%E5%A4%96%E8%AE%A2%E9%98%85%E9%80%9A%E5%85%B3%E5%BD%95" style="font-size:13px">查看全卷 (2 篇) →</a>
+        </div>
+        <ol class="series-list"><li><span class="series-idx">第壹篇</span><span class="series-cur">付款被拒，不是卡里没钱：订阅 ChatGPT 的三层对齐<span class="series-cur-pill">当前阅读</span></span></li><li><span class="series-idx">第贰篇</span><a href="ai-subscription-setup.html">海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路</a></li></ol>
+      </aside>
+      <div class="attach">
+        <span>📜 收录于《海外订阅通关录》卷宗 · 江湖手札</span>
+        <a href="../index.html">← 归还藏经阁首页</a>
+      </div>
+    </div>
+  </article>
+
+  <nav class="post-nav" aria-label="上下篇翻页"><a class="post-nav-card prev" href="ai-subscription-setup.html"><span class="post-nav-kicker">← 上一篇手札 · 海外订阅通关录</span><span class="post-nav-title">海外 AI 订阅与充值实操：动态住宅 IP、AdsPower、Roogoo U 卡与 OKX 链路</span></a><a class="post-nav-card next" href="antigravity-eligibility.html"><span class="post-nav-kicker">AI 兵器谱 · 下一篇手札 →</span><span class="post-nav-title">Antigravity 说你不符合资格：挡住你的不是 IP，是账号的“国籍”</span></a></nav>
+</main>
+<footer class="site"><div class="wrap">© 2026 ZDR 的笔记 · 水墨江湖藏经阁</div></footer>
+
+<!-- 站长权限验证弹窗 -->
+<div id="modal-auth" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-head">
+      <h3 id="auth-title">🔒 站长个人权限验证</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-auth" aria-label="关闭">×</button>
+    </div>
+    <form id="form-auth">
+      <div class="field">
+        <p id="auth-mode-desc" class="field-help" style="margin:0 0 12px;font-size:13.5px"></p>
+        <label for="auth-token-input">管理凭证</label>
+        <input id="auth-token-input" type="password" class="input" autocomplete="off" placeholder="输入管理口令或 GitHub Token">
+      </div>
+      <div class="modal-foot">
+        <span id="auth-status" class="status-msg"></span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" data-close-modal="modal-auth">取消</button>
+          <button type="submit" id="btn-auth-submit" class="btn btn-primary">验证并登录</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 传入 / 编辑笔记弹窗 -->
+<div id="modal-editor" class="modal-backdrop" hidden>
+  <div class="modal-panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal-head">
+      <h3 id="editor-modal-title">传入笔记（支持 Markdown / 图片 / 视频）</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-editor" aria-label="关闭">×</button>
+    </div>
+
+    <div class="dropzone" id="media-dropzone">
+      <div class="dropzone-actions">
+        <button type="button" id="btn-import-md" class="btn">📄 导入 .md 笔记文件</button>
+        <button type="button" id="btn-pick-media" class="btn btn-primary">🎬 上传视频 / 图片</button>
+        <input id="input-import-md" type="file" accept=".md,text/markdown,text/plain" hidden>
+        <input id="input-upload-media" type="file" multiple accept="image/*,video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.mov,.m4v,.ogg" hidden>
+      </div>
+      <div class="field-help">支持直接把 <code>.md</code> 笔记、<code>.mp4 / .webm / .mov</code> 视频或图片拖入此处；也可在正文框内 <code>Ctrl+V</code> 粘贴截图</div>
+    </div>
+
+    <div id="staged-list" class="staged-list"></div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-title">标题 *</label>
+        <input id="note-title" type="text" class="input" placeholder="例如：Unity 渲染管线实测与视频演示">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-slug">URL 标识 (slug) *</label>
+        <input id="note-slug" type="text" class="input" placeholder="例如：unity-urp-demo">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-column">所属专栏（可点选现有卷宗或直接输入新专栏名）</label>
+        <input id="note-column" type="text" list="column-datalist" class="input" placeholder="例如：海外订阅通关录 / AI 兵器谱 / Unity 机关术">
+        <datalist id="column-datalist">
+          <option value="海外订阅通关录"></option>
+          <option value="AI 兵器谱"></option>
+          <option value="Unity 机关术"></option>
+          <option value="江湖杂谈"></option>
+        </datalist>
+      </div>
+      <div class="field" style="margin:0">
+        <label for="note-tags">标签（英文或中文逗号分隔）</label>
+        <input id="note-tags" type="text" class="input" placeholder="例如：Unity, 视频演示, 实测">
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field" style="margin:0">
+        <label for="note-summary">一句话摘要（显示在首页卡片）</label>
+        <input id="note-summary" type="text" class="input" placeholder="简短描述这篇笔记解决的核心问题…">
+      </div>
+      <div class="field" style="margin:0;display:grid;grid-template-columns:1fr 90px 1fr;gap:10px">
+        <div>
+          <label for="note-date">日期</label>
+          <input id="note-date" type="date" class="input">
+        </div>
+        <div>
+          <label for="note-order">权重</label>
+          <input id="note-order" type="number" class="input" value="0" title="越大越靠前，负数沉底">
+        </div>
+        <div>
+          <label for="note-cover">封面路径</label>
+          <input id="note-cover" type="text" class="input" placeholder="images/cover.png">
+        </div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <div class="editor-tabs">
+        <div class="tab-group">
+          <button type="button" id="tab-write" class="tab-btn active">Markdown 正文</button>
+          <button type="button" id="tab-preview" class="tab-btn">实时预览（含视频播放）</button>
+        </div>
+        <span class="field-help" style="margin:0">视频语法：<code>![说明](videos/xxx.mp4)</code> 或 B 站 / YouTube 链接</span>
+      </div>
+      <textarea id="note-body" class="textarea editor-textarea" placeholder="在这里输入 Markdown 正文…&#10;&#10;插入视频示例：&#10;![演示说明](videos/demo.mp4)"></textarea>
+      <div id="note-preview" class="preview-box note" hidden></div>
+    </div>
+
+    <div class="modal-foot">
+      <span id="editor-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-editor">取消</button>
+        <button type="button" id="btn-save-note" class="btn btn-primary">🚀 保存并发布</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认弹窗 -->
+<div id="modal-delete" class="modal-backdrop" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+    <div class="modal-head">
+      <h3 id="del-modal-title">🗑 确认删除笔记</h3>
+      <button type="button" class="modal-close" data-close-modal="modal-delete" aria-label="关闭">×</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:15px">确定要永久删除以下笔记及其附属图片/视频目录吗？</p>
+    <p style="margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:14.5px" id="del-note-title"></p>
+    <div class="modal-foot">
+      <span id="del-status" class="status-msg"></span>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" data-close-modal="modal-delete">取消</button>
+        <button type="button" id="btn-confirm-delete" class="btn btn-danger">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="zdr-toast" class="toast" hidden></div>
+
+<!-- 正文配图展卷放大灯箱 -->
+<div id="ink-lightbox" class="ink-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <img id="ink-lightbox-img" src="" alt="">
+  <div id="ink-lightbox-cap" class="ink-lightbox-cap"></div>
+</div>
+
+<!-- 互动角色伙伴舞台 -->
+<div class="mascot-stage" aria-live="polite">
+  <div id="mascot-actor" class="mascot-actor" role="region" aria-label="网页互动角色助手">
+    <div id="mascot-bubble" class="mascot-bubble" hidden>
+      <div id="mascot-bubble-name" class="mascot-bubble-name">🐟 大肥鱼</div>
+      <div id="mascot-bubble-text"></div>
+    </div>
+    <div id="mascot-menu" class="mascot-menu">
+      <button type="button" class="mascot-mbtn" data-m-act="random">🎲 随机看一篇</button>
+      <button type="button" class="mascot-mbtn" data-m-act="trick">🤸 表演特技</button>
+      <button type="button" id="mascot-btn-char" class="mascot-mbtn" data-m-act="char">📦 换小木箱</button>
+      <button type="button" id="mascot-btn-patrol" class="mascot-mbtn" data-m-act="patrol">📌 停在原地</button>
+      <button type="button" class="mascot-mbtn" data-m-act="top">⬆️ 回到顶部</button>
+      <button type="button" class="mascot-mbtn" data-m-act="hide">➖ 暂时收起</button>
+    </div>
+    <div id="mascot-shadow" class="mascot-shadow"></div>
+    <div id="mascot-body-wrap" class="mascot-body-wrap">
+      <div id="mascot-sprite" class="mascot-sprite"></div>
+    </div>
+    <div id="mascot-fx-layer" class="mascot-fx-layer"></div>
+  </div>
+</div>
+<button type="button" id="mascot-recall" class="mascot-recall" hidden>🐟 召唤大肥鱼</button>
+
+<script src="../assets/app.js"></script>
+</body></html>
